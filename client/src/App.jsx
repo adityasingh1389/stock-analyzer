@@ -27,10 +27,12 @@ export default function App() {
       const data = await analyzeStock(ticker, date);
       setResult(data);
     } catch (err) {
-      const msg =
-        err.response?.data?.error ||
-        err.message ||
-        "Something went wrong. Is the server running?";
+      let msg = "Something went wrong. Is the server running?";
+      if (err?.response?.data?.error) {
+        msg = String(err.response.data.error);
+      } else if (err?.message) {
+        msg = String(err.message);
+      }
       setError(msg);
     } finally {
       clearTimeout(stepTimer1);
