@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-zinc-100 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-zinc-900 border border-zinc-800 rounded-xl;
+  }
+
+  .label {
+    @apply text-[10px] font-mono tracking-widest text-zinc-500 uppercase;
+  }
+
+  .mono {
+    @apply font-mono;
+  }
+}
